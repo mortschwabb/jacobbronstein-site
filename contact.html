@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<meta name="claude:search" content="Preview of the Contact page of Jacob Bronstein's professional website: a short line of text and a simple form with name, email, subject and message fields and a Send button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=33">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="h name" href="index.html">Jacob Bronstein</a>
+<nav aria-label="Main">
+<a class="h" href="index.html">Services</a>
+<a class="h" href="selected-projects.html">Selected Projects</a>
+<a class="h" href="contact.html" aria-current="page">Contact</a>
+</nav>
+</header>
+<main>
+<section class="contact">
+<h1>Contact</h1>
+<p>Use this form to contact Jacob Bronstein about your business project.</p>
+<form id="cf">
+<div class="pair">
+<div class="f"><label for="n">Name <span class="req">(required)</span></label><input id="n" name="name" required autocomplete="name"></div>
+<div class="f"><label for="e">Email <span class="req">(required)</span></label><input id="e" name="email" required type="email" autocomplete="email"></div>
+</div>
+<div class="f"><label for="s">Subject <span class="req">(required)</span></label><input id="s" name="subject" required></div>
+<div class="f"><label for="m">Message <span class="req">(required)</span></label><textarea id="m" name="message" required rows="6"></textarea></div>
+<button type="submit">Send</button>
+<p class="note" id="note" aria-live="polite"></p>
+</form>
+<p class="sent" id="sent" role="status" tabindex="-1" hidden><span class="ck" aria-hidden="true">&#x2713;&#xFE0E;</span>Thank you for reaching out. I’ll review your message and get back to you soon.</p>
+</section>
+</main>
+<footer>
+<strong class="copy">© 2027 Jacob Bronstein</strong>
+<div class="fr">
+<nav aria-label="Footer">
+<a class="h" href="index.html">Services</a>
+<a class="h" href="selected-projects.html">Selected Projects</a>
+<a class="h" href="contact.html">Contact</a>
+</nav>
+<a class="h" href="https://www.linkedin.com/in/jacobbronstein" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+</footer>
+</div>
+<script>
+{const f=document.getElementById('cf'),ok=document.getElementById('sent');f.addEventListener('submit',e=>{e.preventDefault();f.style.display='none';ok.hidden=false;ok.focus()})}
+</script>
+</body>
+</html>
