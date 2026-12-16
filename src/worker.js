@@ -61,6 +61,11 @@ function ok() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Send the bare domain to www so every page has one address.
+    if (url.hostname === "jacobbronstein.com") {
+      url.hostname = "www.jacobbronstein.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
       return contact(request, env);
