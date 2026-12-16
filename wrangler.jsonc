@@ -11,5 +11,6 @@
     "not_found_handling": "none",
     "run_worker_first": true
   },
+  "vars": { "CONTACT_TO": "jacob@cousinjacob.com" },
   "observability": { "enabled": true }
 }
