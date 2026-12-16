@@ -22,11 +22,14 @@ If the sheet can't be read, the build stops, and Cloudflare keeps the last good 
 | src/_redirects | Old Squarespace addresses sent to the new pages |
 | src/_headers | Security and caching headers |
 | img/ | Every image; the sheet names them in Cover Image and Logo Image |
-| functions/api/contact.js | Contact form handler (spam checks, Turnstile, email via Resend) |
+| src/worker.js | Serves the site and handles the contact form (spam checks, Turnstile, email via Resend) |
+| wrangler.jsonc | Cloudflare Workers settings |
 | data/ | Snapshot of the sheet, used for local builds |
 
-## Cloudflare Pages settings
+## Cloudflare settings
+
+Hosted as a Cloudflare Worker with static assets, connected to this repository.
 
 - Build command: `python3 build.py`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Contact form environment variables (set later): `TURNSTILE_SECRET`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`

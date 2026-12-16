@@ -1,7 +1,7 @@
 """Build jacobbronstein.com from the Google Sheet.
 
 Reads the tabs of the sheet "Jacob Bronstein Work Site Content" and writes the
-finished site into dist/. Cloudflare Pages runs this on every deploy.
+finished site into dist/. Cloudflare runs this on every deploy.
 
   python3 build.py           read the live Google Sheet (needs internet)
   python3 build.py --local   read the snapshot CSVs in data/ instead

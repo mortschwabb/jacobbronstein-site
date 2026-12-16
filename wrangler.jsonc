@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers settings for jacobbronstein.com
+  "name": "jacobbronstein",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

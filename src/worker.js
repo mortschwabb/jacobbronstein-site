@@ -1,4 +1,5 @@
-// Contact form handler (Cloudflare Pages Function at /api/contact).
+// Worker for jacobbronstein.com: serves the built site from dist/ and
+// handles the contact form at /api/contact.
 // Spam checks: hidden honeypot field, minimum time on page, simple content
 // rules, and Cloudflare Turnstile when TURNSTILE_SECRET is set.
 // Sending: uses Resend when RESEND_API_KEY and CONTACT_TO are set.
@@ -6,7 +7,7 @@
 
 const SPAM_WORDS = /\b(viagra|casino|crypto|bitcoin|seo services|backlinks|loan offer)\b/i;
 
-export async function onRequestPost({ request, env }) {
+async function contact(request, env) {
   const f = await request.formData();
   const get = (k) => String(f.get(k) || "").trim();
   const name = get("name"), email = get("email"), subject = get("subject"), message = get("message");
@@ -56,3 +57,14 @@ export async function onRequestPost({ request, env }) {
 function ok() {
   return new Response("OK", { status: 200 });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+      return contact(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
