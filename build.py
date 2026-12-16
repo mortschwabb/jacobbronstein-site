@@ -310,8 +310,8 @@ def contact_page(css, text):
 (function(){var f=document.getElementById('cf'),ok=document.getElementById('sent'),note=document.getElementById('note');
 document.getElementById('t').value=Date.now();
 f.addEventListener('submit',function(e){e.preventDefault();note.textContent='';
-fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;f.style.display='none';ok.hidden=false;ok.focus();})
-.catch(function(){note.textContent='Sorry, the message did not go through. Please try again in a moment.';});});})();
+fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw r.status;f.style.display='none';ok.hidden=false;ok.focus();})
+.catch(function(c){note.textContent='Sorry, the message did not go through. Please try again in a moment.'+(typeof c==='number'?' (Error '+c+')':'');});});})();
 </script>
 """ + END
 

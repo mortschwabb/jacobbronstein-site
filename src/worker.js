@@ -29,6 +29,7 @@ async function contact(request, env) {
     body.append("remoteip", request.headers.get("CF-Connecting-IP") || "");
     const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
     const j = await r.json();
+    if (!j.success) console.error("Contact form: Turnstile failed", j);
     if (!j.success) return new Response("Verification failed", { status: 403 });
   }
 
@@ -37,6 +38,7 @@ async function contact(request, env) {
   const mailSubject = (flagged ? "[Possible spam] " : "") + "Website: " + subject;
 
   if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
+    console.error("Contact form: missing setting", { hasKey: !!env.RESEND_API_KEY, hasTo: !!env.CONTACT_TO });
     return new Response("Contact form is not set up yet", { status: 503 });
   }
   const send = await fetch("https://api.resend.com/emails", {
@@ -50,7 +52,10 @@ async function contact(request, env) {
       text: `From: ${name} <${email}>\n\n${message}`,
     }),
   });
-  if (!send.ok) return new Response("Could not send", { status: 502 });
+  if (!send.ok) {
+    console.error("Contact form: Resend refused", send.status, await send.text());
+    return new Response("Could not send", { status: 502 });
+  }
   return ok();
 }
 

@@ -1,6 +1,7 @@
 {
   // Cloudflare Workers settings for jacobbronstein.com
   "name": "jacobbronstein",
+  "keep_vars": true,
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
