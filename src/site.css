@@ -102,3 +102,5 @@ section.proj{padding:32px 0 64px}section.proj h2{margin-bottom:20px}
 form{gap:16px}.pair{grid-template-columns:minmax(0,1fr);gap:16px}
 button{align-self:stretch}
 }
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

@@ -1,0 +1,58 @@
+// Contact form handler (Cloudflare Pages Function at /api/contact).
+// Spam checks: hidden honeypot field, minimum time on page, simple content
+// rules, and Cloudflare Turnstile when TURNSTILE_SECRET is set.
+// Sending: uses Resend when RESEND_API_KEY and CONTACT_TO are set.
+// Rate limiting is a Cloudflare dashboard rule (about 5 sends per hour per address).
+
+const SPAM_WORDS = /\b(viagra|casino|crypto|bitcoin|seo services|backlinks|loan offer)\b/i;
+
+export async function onRequestPost({ request, env }) {
+  const f = await request.formData();
+  const get = (k) => String(f.get(k) || "").trim();
+  const name = get("name"), email = get("email"), subject = get("subject"), message = get("message");
+
+  // Honeypot: people never see this field, bots fill it. Pretend success.
+  if (get("website")) return ok();
+  // Sent less than 3 seconds after the page loaded: a bot. Pretend success.
+  const t = Number(get("t"));
+  if (t && Date.now() - t < 3000) return ok();
+
+  if (!name || !subject || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return new Response("Missing or invalid fields", { status: 400 });
+  }
+
+  if (env.TURNSTILE_SECRET) {
+    const body = new FormData();
+    body.append("secret", env.TURNSTILE_SECRET);
+    body.append("response", get("cf-turnstile-response"));
+    body.append("remoteip", request.headers.get("CF-Connecting-IP") || "");
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const j = await r.json();
+    if (!j.success) return new Response("Verification failed", { status: 403 });
+  }
+
+  const links = (message.match(/https?:\/\//g) || []).length;
+  const flagged = links >= 3 || SPAM_WORDS.test(message + " " + subject);
+  const mailSubject = (flagged ? "[Possible spam] " : "") + "Website: " + subject;
+
+  if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
+    return new Response("Contact form is not set up yet", { status: 503 });
+  }
+  const send = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.CONTACT_FROM || "Website <contact@jacobbronstein.com>",
+      to: [env.CONTACT_TO],
+      reply_to: email,
+      subject: mailSubject,
+      text: `From: ${name} <${email}>\n\n${message}`,
+    }),
+  });
+  if (!send.ok) return new Response("Could not send", { status: 502 });
+  return ok();
+}
+
+function ok() {
+  return new Response("OK", { status: 200 });
+}

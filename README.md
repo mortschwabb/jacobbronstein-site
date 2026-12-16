@@ -1,14 +1,32 @@
 # jacobbronstein.com
 
-Jacob Bronstein's work site.
+Jacob Bronstein's work site. The content comes from the Google Sheet
+"Jacob Bronstein Work Site Content" (jacob@cousinjacob.com Drive, shared as
+"anyone with the link can view"). Edit the sheet, then redeploy.
 
-## Status
+## How it builds
 
-This first version is the approved design preview: three static pages (index.html, selected-projects.html, contact.html), one stylesheet (site.css) and the site images (img/).
+`python3 build.py` reads each tab of the sheet and writes the finished site into `dist/`.
 
-## Next steps
+- `python3 build.py --local` builds from the snapshot CSVs in `data/` (no internet needed).
+- `python3 build.py --snapshot` builds from the live sheet and refreshes `data/`.
 
-1. Build step that reads the content from the Google Sheet "Jacob Bronstein Work Site Content" (Projects, Services, News, Logos, Site Text tabs) and writes these pages.
-2. Host on Cloudflare Pages, with the domain at Hover.
-3. Contact form on a Cloudflare Worker with Turnstile and the spam checks in the planning doc.
-4. Search and AI visibility: structured data, llms.txt, sitemap, Search Console.
+If the sheet can't be read, the build stops, and Cloudflare keeps the last good version online.
+
+## Folders
+
+| Path | What it holds |
+| --- | --- |
+| build.py | The build script (Python standard library only) |
+| src/site.css | All styles |
+| src/_redirects | Old Squarespace addresses sent to the new pages |
+| src/_headers | Security and caching headers |
+| img/ | Every image; the sheet names them in Cover Image and Logo Image |
+| functions/api/contact.js | Contact form handler (spam checks, Turnstile, email via Resend) |
+| data/ | Snapshot of the sheet, used for local builds |
+
+## Cloudflare Pages settings
+
+- Build command: `python3 build.py`
+- Build output directory: `dist`
+- Contact form environment variables (set later): `TURNSTILE_SECRET`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`
