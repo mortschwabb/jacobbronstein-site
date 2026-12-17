@@ -300,6 +300,7 @@ def contact_page(css, text):
 <div class="f"><label for="m">Message <span class="req">(required)</span></label><textarea id="m" name="message" required rows="6"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="w">Leave this empty</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
 <input type="hidden" name="t" id="t">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG0iDb1f-AOWy2yt" data-size="flexible" style="margin:4px 0 16px"></div>
 <button type="submit">Send</button>
 <p class="note" id="note" aria-live="polite"></p>
 </form>
@@ -311,8 +312,9 @@ def contact_page(css, text):
 document.getElementById('t').value=Date.now();
 f.addEventListener('submit',function(e){e.preventDefault();note.textContent='';
 fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw r.status;f.style.display='none';ok.hidden=false;ok.focus();})
-.catch(function(c){note.textContent='Sorry, the message did not go through. Please try again in a moment.'+(typeof c==='number'?' (Error '+c+')':'');});});})();
+.catch(function(c){if(window.turnstile)turnstile.reset();note.textContent='Sorry, the message did not go through. Please try again in a moment.'+(typeof c==='number'?' (Error '+c+')':'');});});})();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 """ + END
 
 

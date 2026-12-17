@@ -14,9 +14,9 @@ async function contact(request, env) {
 
   // Honeypot: people never see this field, bots fill it. Pretend success.
   if (get("website")) return ok();
-  // Sent less than 3 seconds after the page loaded: a bot. Pretend success.
+    // Missing the timestamp (bots that skip the page) or sent too fast: pretend success.
   const t = Number(get("t"));
-  if (t && Date.now() - t < 3000) return ok();
+  if (!t || Date.now() - t < 3000) return ok();
 
   if (!name || !subject || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return new Response("Missing or invalid fields", { status: 400 });
