@@ -102,6 +102,7 @@ def head(title, desc, path, css, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent))document.documentElement.style.setProperty("--font","system-ui,-apple-system,BlinkMacSystemFont,\\"SF Pro Text\\",sans-serif");</script>
 <link rel="stylesheet" href="/{css}">
 {extra}</head>
 <body>
