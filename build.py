@@ -121,7 +121,10 @@ def header(cur):
     return (f'<header>\n<div class="brand"><button class="me" type="button" aria-label="Open photo of Jacob Bronstein"><img src="/img/site-image.webp?v=3" alt="" width="30" height="30"></button>'
             f'<a class="h name" href="/">Jacob Bronstein</a></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
             '<div class="mepop" id="mepop" hidden><button class="x" type="button" aria-label="Close">&#x2715;</button><img src="/img/site-photo.webp?v=3" alt="Jacob Bronstein"></div>\n'
-            '<script>(function(){var p=document.getElementById("mepop");document.querySelector("header .me").onclick=function(){p.hidden=false;};p.onclick=function(e){if(e.target.tagName!=="IMG")p.hidden=true;};document.addEventListener("keydown",function(e){if(e.key==="Escape")p.hidden=true;});})();</script>\n')
+            '<script>(function(){var p=document.getElementById("mepop"),t;'
+            'function open(){clearTimeout(t);p.hidden=false;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");}'
+            'function close(){if(p.hidden)return;p.classList.remove("on");clearTimeout(t);t=setTimeout(function(){p.hidden=true;},400);}'
+            'document.querySelector("header .me").onclick=open;p.onclick=function(e){if(e.target.tagName!=="IMG")close();};document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>\n')
 
 
 def footer(text):

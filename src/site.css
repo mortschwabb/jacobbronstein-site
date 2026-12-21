@@ -115,3 +115,9 @@ header .me img{width:30px;height:30px;border-radius:6px;object-fit:cover;display
 .mepop img{max-width:min(100%,900px);max-height:90vh;object-fit:contain;border-radius:10px}
 .mepop .x{position:absolute;top:18px;right:22px;border:0;background:none;font-size:20px;cursor:pointer;color:#111}
 @media (max-width:640px){header .me img{width:24px;height:24px;border-radius:5px}}
+
+/* Photo popover: a slow, calm fade with a slight grow on open, and the same in reverse on close */
+.mepop{opacity:0;transition:opacity .4s cubic-bezier(.25,.1,.25,1)}
+.mepop img{transform:scale(.96);transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.mepop.on{opacity:1}.mepop.on img{transform:none}
+@media (prefers-reduced-motion:reduce){.mepop,.mepop img{transition:none}}
