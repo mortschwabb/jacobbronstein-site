@@ -103,6 +103,8 @@ def head(title, desc, path, css, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>if(/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent))document.documentElement.style.setProperty("--font","system-ui,-apple-system,BlinkMacSystemFont,\\"SF Pro Text\\",sans-serif");</script>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/{css}">
 {extra}</head>
 <body>
@@ -114,7 +116,11 @@ def header(cur):
     links = "\n".join(
         f'<a class="h" href="{h}"{" aria-current=\"page\"" if i == cur else ""}>{n}</a>'
         for i, (h, n) in enumerate(PAGES))
-    return f'<header>\n<a class="h name" href="/">Jacob Bronstein</a>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
+    # The square photo beside the name opens the full photo, like the Library and Music sites
+    return (f'<header>\n<div class="brand"><button class="me" type="button" aria-label="Open photo of Jacob Bronstein"><img src="/img/site-image.webp" alt="" width="30" height="30"></button>'
+            f'<a class="h name" href="/">Jacob Bronstein</a></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
+            '<div class="mepop" id="mepop" hidden><button class="x" type="button" aria-label="Close">&#x2715;</button><img src="/img/site-photo.webp" alt="Jacob Bronstein"></div>\n'
+            '<script>(function(){var p=document.getElementById("mepop");document.querySelector("header .me").onclick=function(){p.hidden=false;};p.onclick=function(e){if(e.target.tagName!=="IMG")p.hidden=true;};document.addEventListener("keydown",function(e){if(e.key==="Escape")p.hidden=true;});})();</script>\n')
 
 
 def footer(text):
@@ -375,7 +381,7 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    for f in ("_redirects", "_headers"):
+    for f in ("_redirects", "_headers", "favicon.ico", "favicon.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
 
     print(f"Built {len(projects)} projects into dist/")
