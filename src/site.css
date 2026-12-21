@@ -112,6 +112,6 @@ header .me{padding:0;border:0;background:none;cursor:pointer;line-height:0;flex:
 header .me img{width:30px;height:30px;border-radius:6px;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .mepop{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;padding:24px}
 .mepop[hidden]{display:none}
-.mepop img{max-width:min(100%,560px);max-height:90vh;object-fit:contain;border-radius:10px}
+.mepop img{max-width:min(100%,900px);max-height:90vh;object-fit:contain;border-radius:10px}
 .mepop .x{position:absolute;top:18px;right:22px;border:0;background:none;font-size:20px;cursor:pointer;color:#111}
 @media (max-width:640px){header .me img{width:24px;height:24px;border-radius:5px}}
