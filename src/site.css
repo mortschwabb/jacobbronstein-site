@@ -128,3 +128,6 @@ header .me img{width:30px;height:30px;border-radius:6px;object-fit:cover;display
 .name{font-size:24px;line-height:30px}
 .tagline{font-size:14px;line-height:1.3;color:var(--muted,#6e6e73);margin-top:2px}
 @media (max-width:640px){header{gap:16px}.name{font-size:19px;line-height:24px}.tagline{font-size:13px;margin-top:1px}}
+
+/* Home headline sits at the same height as the other pages' titles */
+@media (min-width:641px){.hero{padding-top:72px}}
