@@ -120,14 +120,8 @@ def header(cur):
     links = "\n".join(
         f'<a class="h" href="{h}"{" aria-current=\"page\"" if i == cur else ""}>{n}</a>'
         for i, (h, n) in enumerate(PAGES))
-    # The square photo beside the name opens the full photo, like the Library and Music sites
-    return (f'<header>\n<div class="brand"><button class="me" type="button" aria-label="Open photo of Jacob Bronstein"><img src="/img/site-image.webp?v=3" alt="" width="30" height="30"></button>'
-            f'<div class="who"><a class="h name" href="/">Jacob Bronstein</a><div class="tagline">{E(TAGLINE)}</div></div></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
-            '<div class="mepop" id="mepop" hidden><button class="x" type="button" aria-label="Close">&#x2715;</button><img src="/img/site-photo.webp?v=3" alt="Jacob Bronstein"></div>\n'
-            '<script>(function(){var p=document.getElementById("mepop"),t;'
-            'function open(){clearTimeout(t);p.hidden=false;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");}'
-            'function close(){if(p.hidden)return;p.classList.remove("on");clearTimeout(t);t=setTimeout(function(){p.hidden=true;},400);}'
-            'document.querySelector("header .me").onclick=open;p.onclick=function(e){if(e.target.tagName!=="IMG")close();};document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>\n')
+    return (f'<header>\n<div class="brand"><span class="me"><img src="/img/site-image.webp?v=3" alt="" width="30" height="30"></span>'
+            f'<div class="who"><a class="h name" href="/">Jacob Bronstein</a><div class="tagline">{E(TAGLINE)}</div></div></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n')
 
 
 def footer(text):
