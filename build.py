@@ -209,7 +209,7 @@ def home_page(d, css, text, projects):
     }
     desc = text.get("Home Headline", "")
     page = head("Jacob Bronstein", desc, "/", css, jsonld(person)) + header(0) + f"""<main>
-<section class="hero"><h1>{E(text.get("Home Headline", ""))}</h1></section>
+<section class="hero"><h1>{E(text.get("Home Headline", ""))}</h1>{('<p class="intro">' + E(text.get("Selected Projects Intro", "")) + "</p>") if text.get("Selected Projects Intro") else ""}</section>
 <div class="logos" aria-label="Clients">
 {chr(10).join(logo_html)}
 </div>
