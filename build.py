@@ -113,13 +113,16 @@ def head(title, desc, path, css, extra=""):
 """
 
 
+TAGLINE = 'Media, Entertainment, Marketing'
+
+
 def header(cur):
     links = "\n".join(
         f'<a class="h" href="{h}"{" aria-current=\"page\"" if i == cur else ""}>{n}</a>'
         for i, (h, n) in enumerate(PAGES))
     # The square photo beside the name opens the full photo, like the Library and Music sites
     return (f'<header>\n<div class="brand"><button class="me" type="button" aria-label="Open photo of Jacob Bronstein"><img src="/img/site-image.webp?v=3" alt="" width="30" height="30"></button>'
-            f'<a class="h name" href="/">Jacob Bronstein</a></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
+            f'<div class="who"><a class="h name" href="/">Jacob Bronstein</a><div class="tagline">{E(TAGLINE)}</div></div></div>\n<nav aria-label="Main">\n{links}\n</nav>\n</header>\n'
             '<div class="mepop" id="mepop" hidden><button class="x" type="button" aria-label="Close">&#x2715;</button><img src="/img/site-photo.webp?v=3" alt="Jacob Bronstein"></div>\n'
             '<script>(function(){var p=document.getElementById("mepop"),t;'
             'function open(){clearTimeout(t);p.hidden=false;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");}'
@@ -209,7 +212,7 @@ def home_page(d, css, text, projects):
     }
     desc = text.get("Home Headline", "")
     page = head("Jacob Bronstein", desc, "/", css, jsonld(person)) + header(0) + f"""<main>
-<section class="hero"><h1>{E(text.get("Home Headline", ""))}</h1>{('<p class="intro">' + E(text.get("Selected Projects Intro", "")) + "</p>") if text.get("Selected Projects Intro") else ""}</section>
+<section class="hero"><h1>{E(text.get("Home Headline", ""))}</h1></section>
 <div class="logos" aria-label="Clients">
 {chr(10).join(logo_html)}
 </div>
